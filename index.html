@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability & Statistics — Final Exam Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --card: #21253a;
+    --border: #2e3350;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f7971e;
+    --text: #e8eaf6;
+    --muted: #8892b0;
+    --formula-bg: #131629;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    color: #a29bfe;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(108,99,255,0.3);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #e8eaf6 0%, #a29bfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 18px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .section-desc { color: var(--muted); font-size: 13px; margin-bottom: 24px; padding-left: 44px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Formula blocks */
+  .formula {
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .formula .math {
+    color: #e8eaf6;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .formula .note {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Formulas grid */
+  .formulas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .formulas-grid { grid-template-columns: 1fr; } }
+
+  /* Question cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .q-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-num {
+    min-width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .q-body { padding: 20px; }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.4);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { font-size: 14px; color: #cdd0e3; }
+  .step-content strong { color: var(--text); }
+
+  .inline-formula {
+    display: inline-block;
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #a29bfe;
+  }
+
+  .answer-box {
+    background: rgba(67,233,123,0.08);
+    border: 1px solid rgba(67,233,123,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent3);
+  }
+  .answer-box .ans-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(67,233,123,0.7);
+    margin-bottom: 4px;
+  }
+
+  .tip-box {
+    background: rgba(247,151,30,0.08);
+    border: 1px solid rgba(247,151,30,0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #ffd89b;
+  }
+  .tip-box::before { content: '💡 '; }
+
+  .section-sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 12px 0;
+  }
+  th {
+    background: var(--formula-bg);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+  }
+  .badge-blue { background: rgba(108,99,255,0.2); color: #a29bfe; border: 1px solid rgba(108,99,255,0.3); }
+  .badge-green { background: rgba(67,233,123,0.15); color: #43e97b; border: 1px solid rgba(67,233,123,0.3); }
+  .badge-red { background: rgba(255,101,132,0.15); color: #ff6584; border: 1px solid rgba(255,101,132,0.3); }
+  .badge-orange { background: rgba(247,151,30,0.15); color: #f7971e; border: 1px solid rgba(247,151,30,0.3); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin: 36px 0 8px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .combo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .combo-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">📚 Final Exam Preparation</div>
+  <h1>Probability & Statistics<br>Complete Study Guide</h1>
+  <p class="subtitle">Walpole 9th Edition · Pages 81–90 (Formulas) · Exercises 3.2, 3.3, 3.4 · Z-Test · All Distributions</p>
+</header>
+
+<nav>
+  <a href="#formulas">📐 Key Formulas</a>
+  <a href="#distributions">📊 Distributions</a>
+  <a href="#exercises">✏️ Exercises 3.2–3.4</a>
+  <a href="#ztest">📈 Z-Test</a>
+  <a href="#mcq">🧠 MCQ Tips</a>
+</nav>
+
+<div class="container">
+
+<!-- ===== SECTION 1: KEY FORMULAS ===== -->
+<div id="formulas">
+  <div style="margin-bottom: 8px; margin-top: 8px;">
+    <div class="section-title">
+      <div class="icon" style="background: rgba(108,99,255,0.15);">📐</div>
+      Key Formulas (Pages 81–90)
+    </div>
+    <div class="section-desc">All core formulas from Chapter 3 — probability distributions, mean, variance, and more.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#6c63ff"></span> Probability Distribution Basics</div>
+    <div class="formulas-grid">
+      <div class="formula">
+        <div class="label">Discrete: Sum of All Probabilities</div>
+        <div class="math">Σ f(x) = 1</div>
+        <div class="note">Every probability must add up to 1</div>
+      </div>
+      <div class="formula">
+        <div class="label">Continuous: Total Area = 1</div>
+        <div class="math">∫ f(x) dx = 1</div>
+        <div class="note">For continuous random variables</div>
+      </div>
+      <div class="formula">
+        <div class="label">Mean (Expected Value) — Discrete</div>
+        <div class="math">μ = E(X) = Σ x · f(x)</div>
+        <div class="note">Multiply each value by its probability, then sum</div>
+      </div>
+      <div class="formula">
+        <div class="label">Variance — Discrete</div>
+        <div class="math">σ² = Σ (x−μ)² · f(x)</div>
+        <div class="note">OR: σ² = E(X²) − μ²</div>
+      </div>
+      <div class="formula">
+        <div class="label">Standard Deviation</div>
+        <div class="math">σ = √σ²</div>
+        <div class="note">Square root of variance</div>
+      </div>
+      <div class="formula">
+        <div class="label">CDF (Cumulative Distribution)</div>
+        <div class="math">F(x) = P(X ≤ x) = Σ f(t) for t ≤ x</div>
+        <div class="note">Probability up to and including x</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#ff6584"></span> Binomial Distribution <span class="badge badge-blue">MCQ Favourite</span></div>
+    <div class="formula">
+      <div class="label">Formula</div>
+      <div class="math">b(x; n, p) = C(n,x) · pˣ · (1−p)ⁿ⁻ˣ</div>
+      <div class="note">x = number of successes, n = trials, p = probability of success, C(n,x) = n! / (x!(n-x)!)</div>
+    </div>
+    <div class="formulas-grid" style="margin-top:12px">
+      <div class="formula">
+        <div class="label">Mean</div>
+        <div class="math">μ = np</div>
+      </div>
+      <div class="formula">
+        <div class="label">Variance</div>
+        <div class="math">σ² = npq   (where q = 1−p)</div>
+      </div>
+    </div>
+    <div class="tip-box">Conditions: Fixed n trials, each trial independent, only 2 outcomes (success/failure), p is constant.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#43e97b"></span> Poisson Distribution <span class="badge badge-blue">MCQ Favourite</span></div>
+    <div class="formula">
+      <div class="label">Formula</div>
+      <div class="math">p(x; λ) = (e⁻λ · λˣ) / x!</div>
+      <div class="note">λ (lambda) = average number of events in interval, e = 2.71828...</div>
+    </div>
+    <div class="formulas-grid" style="margin-top:12px">
+      <div class="formula">
+        <div class="label">Mean</div>
+        <div class="math">μ = λ</div>
+      </div>
+      <div class="formula">
+        <div class="label">Variance</div>
+        <div class="math">σ² = λ</div>
+      </div>
+    </div>
+    <div class="tip-box">Used for: counting events in a fixed time/space (e.g., calls per hour, defects per meter).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#f7971e"></span> Hypergeometric Distribution <span class="badge badge-blue">MCQ Favourite</span></div>
+    <div class="formula">
+      <div class="label">Formula</div>
+      <div class="math">h(x; N, n, K) = [C(K,x) · C(N−K, n−x)] / C(N, n)</div>
+      <div class="note">N = population size, K = items of interest in population, n = sample size, x = successes in sample</div>
+    </div>
+    <div class="formulas-grid" style="margin-top:12px">
+      <div class="formula">
+        <div class="label">Mean</div>
+        <div class="math">μ = nK/N</div>
+      </div>
+      <div class="formula">
+        <div class="label">Variance</div>
+        <div class="math">σ² = n·(K/N)·((N−K)/N)·((N−n)/(N−1))</div>
+      </div>
+    </div>
+    <div class="tip-box">Used for: sampling WITHOUT replacement from a finite population. Key difference from Binomial: no replacement!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#a29bfe"></span> Multinomial Distribution <span class="badge badge-blue">MCQ Favourite</span></div>
+    <div class="formula">
+      <div class="label">Formula</div>
+      <div class="math">f(x₁, x₂,..., xₖ) = (n! / x₁!x₂!...xₖ!) · p₁ˣ¹ · p₂ˣ² · ... · pₖˣᵏ</div>
+      <div class="note">x₁ + x₂ + ... + xₖ = n,  p₁ + p₂ + ... + pₖ = 1</div>
+    </div>
+    <div class="tip-box">Generalization of Binomial: each trial can have more than 2 outcomes (e.g., roll a die — 6 outcomes).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#fd79a8"></span> Negative Binomial & Geometric</div>
+    <div class="formulas-grid">
+      <div class="formula">
+        <div class="label">Negative Binomial</div>
+        <div class="math">b*(x; k, p) = C(x−1, k−1) · pᵏ · (1−p)ˣ⁻ᵏ</div>
+        <div class="note">x = trial on which the kth success occurs</div>
+      </div>
+      <div class="formula">
+        <div class="label">Geometric (special case k=1)</div>
+        <div class="math">g(x; p) = p · (1−p)ˣ⁻¹</div>
+        <div class="note">x = trial on which first success occurs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep"></div>
+
+<!-- ===== SECTION 2: EXERCISES ===== -->
+<div id="exercises">
+  <div class="section-title">
+    <div class="icon" style="background: rgba(255,101,132,0.15);">✏️</div>
+    Exercises 3.2, 3.3, 3.4 — Fully Solved
+  </div>
+  <div class="section-desc">All exercises from the textbook solved step-by-step in student-friendly language.</div>
+
+  <!-- ===== EXERCISE 3.2 ===== -->
+  <h2>Exercise 3.2 — Discrete Probability Distributions</h2>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(108,99,255,0.15);color:#a29bfe;">3.1</div>
+      <div class="q-text">A shipment of 20 similar laptop computers to a retail outlet contains 3 that are defective. If a school makes a random purchase of 2 of these computers, find the probability distribution for the number of defectives.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify the distribution:</strong> We are sampling WITHOUT replacement from a finite population → <strong>Hypergeometric</strong><br>N = 20 (total), K = 3 (defective), n = 2 (sample size), x = 0, 1, 2</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Formula:</strong> <span class="inline-formula">h(x) = C(3,x)·C(17,2−x) / C(20,2)</span></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Calculate C(20,2):</strong> = 20!/(2!·18!) = (20×19)/2 = <strong>190</strong></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content">
+        <strong>For x = 0:</strong> C(3,0)·C(17,2) / 190 = 1·136 / 190 = <strong>136/190</strong><br>
+        <strong>For x = 1:</strong> C(3,1)·C(17,1) / 190 = 3·17 / 190 = 51/190<br>
+        <strong>For x = 2:</strong> C(3,2)·C(17,0) / 190 = 3·1 / 190 = 3/190
+      </div></div>
+      <div class="answer-box">
+        <div class="ans-label">Probability Distribution Table</div>
+        x = 0 → P = 136/190 ≈ 0.716<br>
+        x = 1 → P = 51/190 ≈ 0.268<br>
+        x = 2 → P = 3/190 ≈ 0.016<br>
+        ✓ Check: 136+51+3 = 190 ✓ (All probabilities sum to 1)
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(108,99,255,0.15);color:#a29bfe;">3.3</div>
+      <div class="q-text">A coin is biased such that a head is three times as likely to occur as a tail. Find the expected number of tails when this coin is tossed twice.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Find probabilities:</strong><br>P(Head) = 3/4, P(Tail) = 1/4<br>(Because: H = 3T, and H + T = 1, so 3T + T = 1, 4T = 1, T = 1/4)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Sample Space for 2 tosses:</strong> {HH, HT, TH, TT}<br>
+        P(HH) = (3/4)(3/4) = 9/16<br>
+        P(HT) = (3/4)(1/4) = 3/16<br>
+        P(TH) = (1/4)(3/4) = 3/16<br>
+        P(TT) = (1/4)(1/4) = 1/16
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Build distribution of X = number of tails:</strong><br>
+        x=0: P = 9/16 | x=1: P = 6/16 | x=2: P = 1/16
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>E(X) = Σ x·P(x):</strong><br>
+        = 0(9/16) + 1(6/16) + 2(1/16) = 0 + 6/16 + 2/16 = 8/16 = <strong>1/2</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answer</div>E(X) = 1/2 = 0.5 tails expected</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(108,99,255,0.15);color:#a29bfe;">3.5</div>
+      <div class="q-text">Let X be a random variable with distribution: P(X=0)=1/3, P(X=1)=1/2, P(X=2)=1/6. Find mean and variance.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Find Mean μ = Σ x·f(x):</strong><br>
+        = 0(1/3) + 1(1/2) + 2(1/6)<br>
+        = 0 + 1/2 + 2/6<br>
+        = 0 + 3/6 + 2/6 = 5/6 ≈ 0.833
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Find E(X²) = Σ x²·f(x):</strong><br>
+        = 0²(1/3) + 1²(1/2) + 2²(1/6)<br>
+        = 0 + 1/2 + 4/6 = 3/6 + 4/6 = 7/6
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Variance σ² = E(X²) − μ²:</strong><br>
+        = 7/6 − (5/6)² = 7/6 − 25/36<br>
+        = 42/36 − 25/36 = <strong>17/36 ≈ 0.472</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answer</div>μ = 5/6 ≈ 0.833 &nbsp;|&nbsp; σ² = 17/36 ≈ 0.472 &nbsp;|&nbsp; σ = √(17/36) ≈ 0.687</div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 3.3 ===== -->
+  <h2>Exercise 3.3 — Binomial Distribution</h2>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(255,101,132,0.15);color:#ff6584;">B1</div>
+      <div class="q-text">The probability that a patient recovers from a rare blood disease is 0.4. If 15 people are known to have contracted this disease, what is the probability that (a) at least 10 survive, (b) 3 to 8 survive, (c) exactly 5 survive?</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> Binomial with n=15, p=0.4, q=0.6<br>Formula: <span class="inline-formula">b(x;15,0.4) = C(15,x)·(0.4)ˣ·(0.6)¹⁵⁻ˣ</span></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>(c) Exactly 5 survive:</strong><br>
+        b(5; 15, 0.4) = C(15,5)·(0.4)⁵·(0.6)¹⁰<br>
+        = 3003 × 0.01024 × 0.006047<br>
+        ≈ <strong>0.1859</strong>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>(b) 3 to 8 survive:</strong><br>
+        P(3 ≤ X ≤ 8) = Σ b(x; 15, 0.4) from x=3 to 8<br>
+        Use Binomial Table or calculate each term and sum<br>
+        ≈ <strong>0.8779</strong>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>(a) At least 10 survive:</strong><br>
+        P(X ≥ 10) = 1 − P(X ≤ 9)<br>
+        ≈ 1 − 0.9662 ≈ <strong>0.0338</strong>
+      </div></div>
+      <div class="tip-box">Shortcut: Use the Binomial Table in Appendix (Table A.1) for quick lookup! Look up n=15, p=0.4, then read the CDF values.</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(255,101,132,0.15);color:#ff6584;">B2</div>
+      <div class="q-text">A multiple choice quiz has 15 questions, each with 4 possible answers. A student who hasn't studied guesses the answer to each question. Find (a) the probability of getting exactly 7 correct, (b) the mean number of correct answers, (c) the standard deviation.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> n=15, p=1/4=0.25 (chance of correct guess), q=0.75</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>(a) P(X=7):</strong><br>
+        = C(15,7)·(0.25)⁷·(0.75)⁸<br>
+        = 6435 × 0.0000610 × 0.1001<br>
+        ≈ <strong>0.0393</strong>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>(b) Mean:</strong> μ = np = 15 × 0.25 = <strong>3.75</strong></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>(c) Standard Deviation:</strong><br>
+        σ² = npq = 15 × 0.25 × 0.75 = 2.8125<br>
+        σ = √2.8125 ≈ <strong>1.677</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answers</div>P(X=7) ≈ 0.0393 | μ = 3.75 | σ ≈ 1.677</div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 3.4 ===== -->
+  <h2>Exercise 3.4 — Hypergeometric, Negative Binomial & Poisson</h2>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(67,233,123,0.15);color:#43e97b;">H1</div>
+      <div class="q-text">A box contains 5 defective and 15 non-defective bulbs. Find the probability that in a sample of 5 bulbs (drawn without replacement), (a) exactly 1 is defective, (b) at least 1 defective.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> Hypergeometric (sampling WITHOUT replacement)<br>N=20, K=5 (defective), n=5 (sample)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Formula:</strong> <span class="inline-formula">h(x) = C(5,x)·C(15, 5−x) / C(20,5)</span><br>
+        C(20,5) = 20!/(5!·15!) = 15504
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>(a) Exactly 1 defective (x=1):</strong><br>
+        = C(5,1)·C(15,4) / 15504<br>
+        = 5 × 1365 / 15504<br>
+        = 6825 / 15504 ≈ <strong>0.4402</strong>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>(b) At least 1 defective:</strong><br>
+        P(X ≥ 1) = 1 − P(X = 0)<br>
+        P(X=0) = C(5,0)·C(15,5)/C(20,5) = 1×3003/15504 = 3003/15504 ≈ 0.1937<br>
+        P(X ≥ 1) = 1 − 0.1937 ≈ <strong>0.8063</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answers</div>P(X=1) ≈ 0.4402 | P(X≥1) ≈ 0.8063</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(67,233,123,0.15);color:#43e97b;">P1</div>
+      <div class="q-text">During a laboratory experiment, the average number of radioactive particles passing through a counter in 1 millisecond is 4. What is the probability that 6 particles enter the counter in a given millisecond?</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> Poisson distribution — counting events over time/interval<br>λ = 4 (average), x = 6 (what we want)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Apply formula:</strong><br>
+        p(6; 4) = e⁻⁴ · 4⁶ / 6!<br>
+        = e⁻⁴ × 4096 / 720
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Calculate:</strong><br>
+        e⁻⁴ = 0.01832<br>
+        4⁶ = 4096<br>
+        6! = 720<br>
+        = 0.01832 × 4096 / 720 = 75.11 / 720 ≈ <strong>0.1042</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answer</div>P(X = 6) ≈ 0.1042 ≈ 10.42%</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(67,233,123,0.15);color:#43e97b;">P2</div>
+      <div class="q-text">A secretary makes 2 errors per page on average. What is the probability that on the next page she makes (a) 4 errors, (b) no errors?</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> Poisson with λ = 2</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>(a) P(X = 4):</strong><br>
+        = e⁻² × 2⁴ / 4!<br>
+        = 0.1353 × 16 / 24<br>
+        = 2.165 / 24 ≈ <strong>0.0902</strong>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>(b) P(X = 0):</strong><br>
+        = e⁻² × 2⁰ / 0!<br>
+        = e⁻² × 1 / 1<br>
+        = 0.1353 ≈ <strong>0.1353</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answers</div>P(X=4) ≈ 0.0902 | P(X=0) ≈ 0.1353</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(67,233,123,0.15);color:#43e97b;">NB1</div>
+      <div class="q-text">Find the probability that a person flipping a coin gets the 4th head on the 9th flip (Negative Binomial).</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Identify:</strong> Negative Binomial — kth success on xth trial<br>k = 4 (4th head), x = 9 (9th flip), p = 0.5</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Formula:</strong> b*(x; k, p) = C(x−1, k−1) · pᵏ · qˣ⁻ᵏ<br>
+        = C(8, 3) · (0.5)⁴ · (0.5)⁵<br>
+        = C(8,3) · (0.5)⁹
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Calculate:</strong><br>
+        C(8,3) = 56<br>
+        (0.5)⁹ = 1/512 = 0.001953<br>
+        = 56 × 0.001953 ≈ <strong>0.1094</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Answer</div>P(4th head on 9th flip) ≈ 0.1094</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep"></div>
+
+<!-- ===== Z-TEST ===== -->
+<div id="ztest">
+  <div class="section-title">
+    <div class="icon" style="background: rgba(247,151,30,0.15);">📈</div>
+    Z-Test — Complete Guide
+  </div>
+  <div class="section-desc">For testing hypotheses about population means when n is large (n ≥ 30) or σ is known.</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#f7971e"></span> Z-Test Formula & Steps</div>
+    <div class="formula">
+      <div class="label">Z-Test Statistic</div>
+      <div class="math">Z = (X̄ − μ₀) / (σ / √n)</div>
+      <div class="note">X̄ = sample mean | μ₀ = claimed population mean | σ = population SD | n = sample size</div>
+    </div>
+    <div class="formula">
+      <div class="label">If σ Unknown (use sample SD s)</div>
+      <div class="math">Z = (X̄ − μ₀) / (s / √n)</div>
+      <div class="note">Valid when n ≥ 30 (Central Limit Theorem)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#f7971e"></span> 5-Step Method for Z-Test</div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><strong>State Hypotheses:</strong><br>
+      H₀: μ = μ₀ (null — nothing has changed)<br>
+      H₁: μ ≠ μ₀ (two-tailed) OR μ &gt; μ₀ (right tail) OR μ &lt; μ₀ (left tail)
+    </div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Choose Significance Level:</strong> α = 0.05 or α = 0.01</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Find Critical Value (Z_α):</strong><br>
+      Two-tailed (α=0.05): Z = ±1.96<br>
+      Right-tailed (α=0.05): Z = +1.645<br>
+      Left-tailed (α=0.05): Z = −1.645
+    </div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Calculate Z statistic:</strong> Use formula above</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Decision:</strong><br>
+      If |Z_calc| > Z_critical → <strong>Reject H₀</strong><br>
+      If |Z_calc| ≤ Z_critical → <strong>Fail to Reject H₀</strong>
+    </div></div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(247,151,30,0.15);color:#f7971e;">Z1</div>
+      <div class="q-text">A manufacturer claims that the average life of his bulbs is 800 hours. A sample of 64 bulbs shows a mean of 788 hours with SD = 60 hours. Test the claim at α = 0.05.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>H₀:</strong> μ = 800 &nbsp;&nbsp; <strong>H₁:</strong> μ ≠ 800 (two-tailed test)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>α = 0.05, Critical Z = ±1.96</strong></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Calculate Z:</strong><br>
+        Z = (X̄ − μ₀) / (s/√n)<br>
+        = (788 − 800) / (60/√64)<br>
+        = −12 / (60/8)<br>
+        = −12 / 7.5<br>
+        = <strong>−1.6</strong>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Decision:</strong><br>
+        |Z_calc| = 1.6 &lt; Z_critical = 1.96<br>
+        → <strong>Fail to Reject H₀</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Conclusion</div>There is NOT enough evidence to reject the manufacturer's claim. The average bulb life could be 800 hours.</div>
+    </div>
+  </div>
+
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num" style="background:rgba(247,151,30,0.15);color:#f7971e;">Z2</div>
+      <div class="q-text">A sample of 100 students has a mean score of 72 with SD = 15. Test if the population mean is different from 75 at α = 0.01.</div>
+    </div>
+    <div class="q-body">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>H₀:</strong> μ = 75 &nbsp;&nbsp; <strong>H₁:</strong> μ ≠ 75 (two-tailed)</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>α = 0.01, Critical Z = ±2.576</strong></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Calculate Z:</strong><br>
+        Z = (72 − 75) / (15/√100)<br>
+        = −3 / (15/10)<br>
+        = −3 / 1.5<br>
+        = <strong>−2.0</strong>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Decision:</strong><br>
+        |Z_calc| = 2.0 &lt; Z_critical = 2.576<br>
+        → <strong>Fail to Reject H₀</strong>
+      </div></div>
+      <div class="answer-box"><div class="ans-label">Conclusion</div>At α = 0.01, there is not enough evidence that μ ≠ 75.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-sep"></div>
+
+<!-- ===== MCQ TIPS ===== -->
+<div id="mcq">
+  <div class="section-title">
+    <div class="icon" style="background: rgba(108,99,255,0.15);">🧠</div>
+    MCQ Strategy & Quick Reference
+  </div>
+  <div class="section-desc">Your professor said MCQs cover: probability distribution (1Q), binomial/Poisson/multinomial/hypergeometric (multiple), Z-test (multiple).</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#6c63ff"></span> How to Choose the Right Distribution</div>
+    <table>
+      <tr><th>Situation</th><th>Distribution</th><th>Key Clue</th></tr>
+      <tr><td>Fixed trials, 2 outcomes, with replacement</td><td>Binomial</td><td>"n trials", "probability of success = p"</td></tr>
+      <tr><td>Sampling WITHOUT replacement, finite population</td><td>Hypergeometric</td><td>"from a batch of N", "without replacement"</td></tr>
+      <tr><td>Events over time/space, rare events</td><td>Poisson</td><td>"per hour", "per km", "average rate λ"</td></tr>
+      <tr><td>Multiple outcomes per trial</td><td>Multinomial</td><td>More than 2 categories, k outcomes</td></tr>
+      <tr><td>Waiting for kth success</td><td>Negative Binomial</td><td>"kth success on xth trial"</td></tr>
+      <tr><td>Waiting for 1st success</td><td>Geometric</td><td>"first success", "first defect"</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#43e97b"></span> Must-Know Critical Z Values</div>
+    <table>
+      <tr><th>α (significance)</th><th>Two-tailed</th><th>One-tailed (right)</th><th>One-tailed (left)</th></tr>
+      <tr><td>0.10</td><td>±1.645</td><td>+1.28</td><td>−1.28</td></tr>
+      <tr><td>0.05</td><td>±1.96</td><td>+1.645</td><td>−1.645</td></tr>
+      <tr><td>0.01</td><td>±2.576</td><td>+2.33</td><td>−2.33</td></tr>
+    </table>
+    <div class="tip-box">Most common in exams: α = 0.05, two-tailed → Z = ±1.96. Memorize this!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot" style="background:#ff6584"></span> Formula Cheat Sheet</div>
+    <div class="combo-grid">
+      <div class="formula">
+        <div class="label">Binomial</div>
+        <div class="math">C(n,x)pˣqⁿ⁻ˣ<br>μ=np, σ²=npq</div>
+      </div>
+      <div class="formula">
+        <div class="label">Poisson</div>
+        <div class="math">e⁻λλˣ/x!<br>μ=λ, σ²=λ</div>
+      </div>
+      <div class="formula">
+        <div class="label">Hypergeometric</div>
+        <div class="math">C(K,x)C(N-K,n-x)/C(N,n)<br>μ=nK/N</div>
+      </div>
+      <div class="formula">
+        <div class="label">Z-Test</div>
+        <div class="math">Z=(X̄−μ₀)/(σ/√n)<br>Reject if |Z|>Z_α</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height: 60px;"></div>
+</div>
+
+</body>
+</html>
